@@ -1,0 +1,22 @@
+# Copy to config.yaml and adjust. Do not commit config.yaml if it contains secrets.
+# The workflow passes GH_USER and GH_TOKEN via env; this file is for local runs and overrides.
+
+# GitHub username whose issues/PRs to triage (assigned, review requested)
+# user: your-username
+
+# Optional: limit to these orgs (empty = all repos the app can access)
+# orgs: []
+# orgs: [my-org]
+
+# Optional: limit to these repos (owner/name); overrides orgs if set
+# repos: []
+# repos: [owner/repo-a, owner/repo-b]
+
+# Optional: exclude repos
+# exclude_repos: [owner/skip-this]
+
+# Optional: only items updated in the last N days (default: no limit)
+# days: 30
+
+# Optional: LLM API key for Phase 4 suggestions (or set LLM_API_KEY in env)
+# llm_api_key: ""

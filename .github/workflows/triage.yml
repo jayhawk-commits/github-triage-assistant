@@ -1,0 +1,56 @@
+name: Triage
+
+on:
+  schedule:
+    # Weekday mornings 9:00 UTC
+    - cron: "0 9 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      gh_user:
+        description: "GitHub username to triage (default: repo owner)"
+        required: false
+        default: ""
+
+jobs:
+  triage:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Get GitHub App token
+        id: app-token
+        uses: tibdex/github-app-token@v2
+        with:
+          app_id: ${{ secrets.GH_APP_ID }}
+          private_key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          installation_id: ${{ secrets.GH_APP_INSTALLATION_ID }}
+
+      - name: Run triage
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_USER: ${{ github.event.inputs.gh_user || github.repository_owner }}
+        run: python run.py
+
+      - name: Post report to job summary
+        run: |
+          if [ -f triage-report.md ]; then
+            echo "# Triage report" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            cat triage-report.md >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: triage-report
+          path: triage-report.md
+          if-no-files-found: ignore

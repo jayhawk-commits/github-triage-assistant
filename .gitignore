@@ -1,0 +1,27 @@
+# Config with secrets (copy config.example.yaml and fill in)
+config.yaml
+.env
+.env.local
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Report output (optional; workflow uploads as artifact)
+# triage-report.md
